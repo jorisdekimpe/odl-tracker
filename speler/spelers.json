@@ -1,6 +1,6 @@
 {
   "versie": 2,
-  "bijgewerkt": "2026-10-27",
+  "bijgewerkt": "2026-11-09",
   "level": 3,
   "dmPinHash": "af8dce31b58609cd0d49080f3202d18e0adfb46788f58c6fc294775a44a26db4",
   "recapLink": "https://homebrewery.naturalcrit.com/share/bSZt6RG0z2HH",
@@ -15,7 +15,17 @@
     { "id": "kyrenos", "naam": "Kyrenos Dragonbane", "speler": "Tiebe", "ras": "Thylean Centaur", "klasse": "Paladin 3 (Oath of the Dragonlord)" },
     { "id": "dragini", "naam": "Dragini Led Vit", "speler": "Marthe", "ras": "Dragonborn (wit)", "klasse": "Monk 3" },
     { "id": "apollodorus", "naam": "Apollodorus", "speler": "Jarne", "ras": "Halfling", "klasse": "Bard 3" },
-    { "id": "sirius", "naam": "Dr. Sirius Reed", "speler": "Ruben", "ras": "Elf", "klasse": "Artificer 3" },
+    {
+      "id": "sirius",
+      "naam": "Dr. Sirius Reed",
+      "speler": "Ruben",
+      "ras": "Elf",
+      "klasse": "Artificer 3",
+      "vormen": [
+        { "id": "reed", "knop": "Sirius", "naam": "Dr. Sirius Reed", "ras": "Elf", "klasse": "Artificer 3" },
+        { "id": "smash", "knop": "Smash", "naam": "Smash", "ras": "Goliath", "klasse": "Barbarian 3" }
+      ]
+    },
     { "id": "ox", "naam": "Ox", "speler": "Laura", "ras": "Thylean Minotaur", "klasse": "Barbarian 3" },
     { "id": "wauros", "naam": "Wauros", "speler": "Jonas", "ras": "Thylean", "klasse": "Druid 3 (Circle of the Moon)" }
   ],
@@ -135,7 +145,7 @@
     { "naam": "Goatlings", "wie": "Klein, verwrongen satervolk dat Lutheria dient. Bij de Dragon Shrine werd er een gespot. Op het nachtelijke spoor viel er een aan (Orelle schoot hem neer); in het Oldwood richtten zes zich op Orelle. Eén ligt nog bewusteloos. Onder de tempel joegen ze op Sostrates en daarna weer op Orelle; in de Nursing Chamber zaten jonge goatlings bij hun maenad-moeders. In de keuken van de tempel doodde Orelle er nog twee.", "waar": "Estoria en het Oldwood", "houding": "vijandig", "status": "ontmoet", "eerst": "Sessie 3", "lore": "Ze worden geboren uit een sater en een maenad." },
     { "naam": "Maenads", "wie": "Twee maenads in de Nursing Chamber, met hun jonge goatlings. Hun wilde magie dreef Dragini tegen de eigen groep; Orelle, Apollodorus en Sirius gingen neer. Verslagen.", "lore": "Ook de Raving Ones genoemd: dienaressen van Lutheria die reizigers in de gedaante van jonkvrouwen in nood naar hun hol lokken. Zij zijn de moeders van de goatlings.", "waar": "Mossy Temple, Nursing Chamber", "houding": "vijandig", "status": "dood", "eerst": "Sessie 5" },
     { "naam": "Gargoyle-wachters", "wie": "Twee van de vier gygan-standbeelden bij de trap waren levende wachters. Orelles offer en gebed aan Sydon hielden ze stil.", "waar": "Mossy Temple", "houding": "neutraal", "status": "ontmoet", "eerst": "Sessie 5" },
-    { "naam": "Thericles", "wie": "Vader van Corinna, eigenaar van de herberg. Corinna is weer thuis.", "waar": "Estoria", "houding": "onbekend", "status": "bij naam", "eerst": "Sessie 4" },
+    { "naam": "Thericles", "wie": "Vader van Corinna, wijnboer en eigenaar van de herberg. Corinna is weer thuis.", "waar": "Estoria", "houding": "onbekend", "status": "bij naam", "eerst": "Sessie 4" },
     { "naam": "Lorius (Loreus)", "wie": "Een sater die de Zeven ontmoetten in een groene grot onder de tempel, samen met een nimf en twee andere saters. Waarschuwde voor Demetria en vertelde over haar zus, Estor Arkelander en hoe Demetria bij Lutheria terechtkwam. Na de Nursing Chamber niet meer gezien.", "waar": "Mossy Temple", "houding": "vriendelijk", "status": "ontmoet", "eerst": "Sessie 4", "lore": "Nieuwsgierig naar stervelingen, en vooral naar helden." },
     { "naam": "Demetria", "wie": "Heerste over de Mossy Temple en lokte tieners uit Estoria met beloften van rijkdom, schoonheid en roem. Haar zus, een dryade, stierf toen Estor Arkelander haar eik liet kappen voor een schip; uit rouw werd haat, en zo kwam ze bij Lutheria. In de feestzaal zei ze Orelle dat Lutheria haar naam kent, en herkende ze Dragini van vijf eeuwen geleden. Gedood door Kyrenos.", "waar": "Mossy Temple, feestzaal", "houding": "vijandig", "status": "dood", "eerst": "Sessie 4" },
     { "naam": "De gygan van de feestzaal (naamloos)", "wie": "Een gygan met één oog en zes armen die bij Demetria stond. Doodde het meisje dat Demetria aanviel en velde Ox. Na Demetria's dood bood hij de Zeven de keuze om te stoppen; de wapens gingen neer en hij vertrok.", "waar": "Onbekend (verliet de Mossy Temple)", "houding": "neutraal", "status": "ontmoet", "eerst": "Sessie 6" },

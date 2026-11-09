@@ -203,6 +203,9 @@ a{color:var(--zee)}
 .knop.stap{width:48px;padding:0}
 .stapw{min-width:40px;text-align:center;font-family:var(--titel);font-size:22px}
 .statrij{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 0}
+.vormen{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--lijn-sterk);border-radius:14px;margin:0 0 14px}
+.vormen button{min-height:44px;border-radius:10px;border:0;background:transparent;font-weight:700;font-size:15px;color:var(--inkt2)}
+.vormen button[aria-pressed="true"]{background:var(--zee);color:var(--zee-op)}
 .tegel{min-height:72px;border-radius:14px;border:1px solid var(--lijn);background:var(--vlak);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;color:var(--inkt)}
 .tegel b{font-family:var(--titel);font-size:24px;line-height:1.1}
 .tegel b small{font-family:var(--tekst);font-size:13px;color:var(--inkt2);font-weight:600}
@@ -495,6 +498,15 @@ function inv(){var id=heroId();if(!id||id==='dm')return null;var x=lsGet('zs.inv
 function saveInv(x,skipPush){x.updated=now();lsSet('zs.inv.'+x.held,x);lsSet('zs.dirty.'+x.held,true);if(!skipPush)schedulePush();}
 function fv(x,k,d){return x&&x.f&&x.f[k]?x.f[k].v:d;}
 function setF(x,k,v){x.f[k]={v:v,t:now()};}
+/* vormen (Sirius/Smash): eigen HP, temp HP en AC per vorm, de rest gedeeld */
+var VORMKEYS={hp:1,hpmax:1,thp:1,ac:1};
+function vormLijst(id){var h=heroInfo(id);return h&&h.vormen&&h.vormen.length>1?h.vormen:null;}
+function vormIdx(id,x){var v=vormLijst(id);if(!v)return 0;var k=fv(x,'vorm','');for(var i=0;i<v.length;i++)if(v[i].id===k)return i;return 0;}
+function vormVan(id,x){var v=vormLijst(id),h=heroInfo(id);if(!v)return h;var f=v[vormIdx(id,x)];return {id:h.id,naam:f.naam||h.naam,speler:h.speler,ras:f.ras||h.ras,klasse:f.klasse||h.klasse};}
+function FK(x,k){if(!x||!VORMKEYS[k])return k;var v=vormLijst(x.held);if(!v)return k;var i=vormIdx(x.held,x);return i===0?k:k+'_'+v[i].id;}
+function kortNaam(id,x){var h=heroInfo(id);if(!h)return id;if(x&&vormLijst(id))h=vormVan(id,x);var p=h.naam.split(' ');return p[0]==='Dr.'&&p[1]?p[1]:p[0];}
+function zetSubline(){var id=heroId(),h=heroInfo(id);$('subline').textContent=isDM()?'DM-modus · level '+D.level:(h?kortNaam(id,inv())+' · level '+D.level:'Level '+D.level+' · kies je held');}
+function zetVorm(vid){var x=inv();if(!x)return;setF(x,'vorm',vid);saveInv(x);renderHeld();zetSubline();}
 function mergeList(a,b){var m={};(a||[]).forEach(function(o){m[o.id]=o;});(b||[]).forEach(function(o){if(!m[o.id]||(o.t||0)>(m[o.id].t||0))m[o.id]=o;});return Object.keys(m).map(function(k){return m[k];}).sort(function(p,q){return (p.c||0)-(q.c||0);});}
 function merge(a,b){
   if(!a)return b; if(!b)return a;
@@ -677,8 +689,7 @@ function tab(t){
 }
 function render(){
   if(!D){$('s-verhaal').innerHTML='<div class="empty">Verhaal laden…</div>';return;}
-  var h=heroInfo(heroId());
-  $('subline').textContent=isDM()?'DM-modus · level '+D.level:(h?h.naam.split(' ')[0]+' · level '+D.level:'Level '+D.level+' · kies je held');
+  zetSubline();
   if(curTab==='verhaal')renderVerhaal();
   if(curTab==='npcs')renderNpcs();
   if(curTab==='held')renderHeld();
@@ -874,13 +885,14 @@ function renderHeld(){
   var id=heroId();
   if(!id){el.innerHTML=heroPicker();return;}
   if(id==='dm'){el.innerHTML='<div class="kaart"><h3>Je bent in DM-modus</h3><p class="small" style="margin-top:4px">In Party zie je alle inventarissen, ook privé-items, en kan je alle sheets openen.</p><div style="display:grid;gap:10px;margin-top:12px"><button class="knop p" onclick="tab(\'party\')">Naar Party</button><button class="knop" onclick="stopDM()">Stop DM-modus</button></div></div>';return;}
-  var h=heroInfo(id),x=inv(),hp=num(fv(x,'hp',''),null),hpm=num(fv(x,'hpmax',''),0),thp=num(fv(x,'thp',0),0);
+  var x=inv(),h=vormVan(id,x),hp=num(fv(x,FK(x,'hp'),''),null),hpm=num(fv(x,FK(x,'hpmax'),''),0),thp=num(fv(x,FK(x,'thp'),0),0),vl=vormLijst(id),vi=vormIdx(id,x);
   var pct=hpm>0&&hp!==null?Math.max(0,Math.min(100,Math.round(hp/hpm*100))):0;
   var items=x.items.filter(function(i){return !i.del;}),att=items.filter(function(i){return i.att;}).length;
   var sheets=x.sheets.filter(function(s){return !s.del;});
   var o=[];
   o.push('\u0001held');
   o.push('<div class="row" style="gap:14px;margin:4px 0 14px">'+av(id,48)+'<div class="grow"><h2 style="margin:0">'+esc(h.naam)+'</h2><div class="small">'+esc(h.ras)+' · '+esc(h.klasse)+'</div></div></div>');
+  if(vl)o.push('<div class="vormen" role="group" aria-label="Vorm">'+vl.map(function(f,i){return '<button aria-pressed="'+(i===vi)+'" onclick="zetVorm(\''+f.id+'\')">'+esc(f.knop||f.naam)+'</button>';}).join('')+'</div>');
   o.push('\u0001hp');
   // HP-blok
   o.push('<div class="kaart hpblok"><div class="row"><span class="lbl grow">Hitpoints</span><button class="tekstknop" onclick="maxHpBlad()">'+(hpm>0?'Max '+hpm+' · wijzig':'Max instellen')+'</button></div>');
@@ -891,7 +903,7 @@ function renderHeld(){
   o.push('<div class="row" style="margin-top:12px;border-top:1px solid var(--lijn);padding-top:10px"><span class="grow" style="font-weight:600">Temp HP</span><button class="knop stap" onclick="bump(\'thp\',-1)" aria-label="1 temp HP minder">'+ic('min','s')+'</button><b class="stapw">'+thp+'</b><button class="knop stap" onclick="bump(\'thp\',1)" aria-label="1 temp HP meer">'+ic('plus','s')+'</button></div></div>');
   o.push('\u0001stat');
   // stat-rij
-  var insp=num(fv(x,'insp',0),0)>0,goud=num(fv(x,'goud',0),0),ac=fv(x,'ac','');
+  var insp=num(fv(x,'insp',0),0)>0,goud=num(fv(x,'goud',0),0),ac=fv(x,FK(x,'ac'),'');
   o.push('<div class="statrij"><button class="tegel" onclick="acBlad()" aria-label="AC '+esc(ac===''?'niet ingesteld':ac)+', tik om te wijzigen"><span class="lbl">AC</span><b>'+(ac===''?'—':esc(ac))+'</b></button><button class="tegel" aria-pressed="'+insp+'" onclick="toggleInsp()"><span class="lbl">Inspiration</span><b>'+(insp?'Ja':'Nee')+'</b></button><button class="tegel" onclick="goudBlad()" aria-label="Goud '+goud+' gp, tik om te wijzigen"><span class="lbl">Goud</span><b>'+goud+' <small>gp</small></b></button></div>');
   o.push('\u0001inv');
   // inventaris
@@ -921,9 +933,9 @@ function renderHeld(){
   el.innerHTML=o.join('');
 }
 function setStat(k,v){var x=inv(),n=parseInt(v,10);setF(x,k,isNaN(n)?'':n);saveInv(x);renderHeld();}
-function bump(k,d){var x=inv(),v=num(fv(x,k,0),0);v+=d;if(k==='hp'){var m=num(fv(x,'hpmax',0),0);if(m>0)v=Math.min(v,m);}if(k!=='goud'&&v<0)v=0;setF(x,k,v);saveInv(x);renderHeld();}
-function hpSchade(n){var x=inv(),hp=num(fv(x,'hp',0),0),t=num(fv(x,'thp',0),0),a=Math.min(t,n);if(a)setF(x,'thp',t-a);setF(x,'hp',Math.max(0,hp-(n-a)));saveInv(x);renderHeld();}
-function hpGenees(n){var x=inv(),hp=num(fv(x,'hp',0),0)+n,m=num(fv(x,'hpmax',0),0);if(m>0)hp=Math.min(m,hp);setF(x,'hp',hp);saveInv(x);renderHeld();}
+function bump(k,d){var x=inv(),kk=FK(x,k),v=num(fv(x,kk,0),0);v+=d;if(k==='hp'){var m=num(fv(x,FK(x,'hpmax'),0),0);if(m>0)v=Math.min(v,m);}if(k!=='goud'&&v<0)v=0;setF(x,kk,v);saveInv(x);renderHeld();}
+function hpSchade(n){var x=inv(),hp=num(fv(x,FK(x,'hp'),0),0),t=num(fv(x,FK(x,'thp'),0),0),a=Math.min(t,n);if(a)setF(x,FK(x,'thp'),t-a);setF(x,FK(x,'hp'),Math.max(0,hp-(n-a)));saveInv(x);renderHeld();}
+function hpGenees(n){var x=inv(),hp=num(fv(x,FK(x,'hp'),0),0)+n,m=num(fv(x,FK(x,'hpmax'),0),0);if(m>0)hp=Math.min(m,hp);setF(x,FK(x,'hp'),hp);saveInv(x);renderHeld();}
 function toggleInsp(){var x=inv();setF(x,'insp',num(fv(x,'insp',0),0)>0?0:1);saveInv(x);renderHeld();}
 /* getal-blad */
 var GB=null;
@@ -933,9 +945,9 @@ function getalBlad(titel,uitleg,waarde,ok){
   openModal('getal');setTimeout(function(){var g=$('gv');if(g){g.focus();g.select();}},60);
 }
 function gbOk(){var v=$('gv').value.trim(),n=parseInt(v,10);var f=GB;closeModal();if(f)f(v===''?'':(isNaN(n)?null:n));}
-function hpBlad(){var x=inv();getalBlad('HP','Typ je huidige hitpoints.',fv(x,'hp',''),function(n){if(n===null)return;var y=inv(),m=num(fv(y,'hpmax',0),0);if(n!==''&&m>0)n=Math.min(n,m);if(n!==''&&n<0)n=0;setF(y,'hp',n);saveInv(y);renderHeld();});}
-function maxHpBlad(){var x=inv();getalBlad('Max HP','Je maximale hitpoints, zoals op je sheet.',fv(x,'hpmax',''),function(n){if(n===null)return;var y=inv();setF(y,'hpmax',n);if(n!==''){var hp=num(fv(y,'hp',''),null);if(hp===null||hp>n)setF(y,'hp',n);}saveInv(y);renderHeld();});}
-function acBlad(){var x=inv();getalBlad('AC','Je armor class.',fv(x,'ac',''),function(n){if(n===null)return;var y=inv();setF(y,'ac',n);saveInv(y);renderHeld();});}
+function hpBlad(){var x=inv();getalBlad('HP','Typ je huidige hitpoints.',fv(x,FK(x,'hp'),''),function(n){if(n===null)return;var y=inv(),m=num(fv(y,FK(y,'hpmax'),0),0);if(n!==''&&m>0)n=Math.min(n,m);if(n!==''&&n<0)n=0;setF(y,FK(y,'hp'),n);saveInv(y);renderHeld();});}
+function maxHpBlad(){var x=inv();getalBlad('Max HP','Je maximale hitpoints, zoals op je sheet.',fv(x,FK(x,'hpmax'),''),function(n){if(n===null)return;var y=inv();setF(y,FK(y,'hpmax'),n);if(n!==''){var hp=num(fv(y,FK(y,'hp'),''),null);if(hp===null||hp>n)setF(y,FK(y,'hp'),n);}saveInv(y);renderHeld();});}
+function acBlad(){var x=inv();getalBlad('AC','Je armor class.',fv(x,FK(x,'ac'),''),function(n){if(n===null)return;var y=inv();setF(y,FK(y,'ac'),n);saveInv(y);renderHeld();});}
 function goudBlad(){
   var x=inv(),g=num(fv(x,'goud',0),0);
   $('modalBox').innerHTML='<div class="greep" aria-hidden="true"></div><h2 style="margin-top:0">Goud</h2><p class="small" style="font-size:15px">Je hebt nu <b>'+g+' gp</b>. Hoeveel komt erbij of gaat eraf?</p><input id="gv" class="groot-veld" inputmode="numeric" pattern="[0-9]*" placeholder="Bedrag in gp" aria-label="Bedrag in gp"><div class="knoprij"><button class="knop" onclick="goud(-1)">'+ic('min','s')+'Eraf</button><button class="knop p" onclick="goud(1)">'+ic('plus','s')+'Erbij</button></div>';
@@ -1009,9 +1021,9 @@ function renderParty(){
   o.push('<div class="partygrid"><div class="pkol">');
   if(helden.length)o.push('<div class="kaart lijst helden">'+helden.map(function(h){
     var x=h.id===me?inv():party[h.id],open=isPOpen(h.id);
-    var hp=num(fv(x,'hp',''),null),hpm=num(fv(x,'hpmax',''),0),pct=hpm>0&&hp!==null?Math.max(0,Math.min(100,Math.round(hp/hpm*100))):0;
-    var r='<div class="prij'+(h.id===me?' ik':'')+'"><button class="kopknop" aria-expanded="'+open+'" onclick="togglePH(\''+h.id+'\')">'+av(h.id,40)+'<span class="grow"><span class="nm">'+esc(h.naam)+(h.id===me?' <span class="chip zee">jij</span>':'')+'</span><span class="nt">'+esc(h.speler)+' · '+esc(kortKlasse(h.klasse))+'</span>'+(x?'<span class="nt tabletje">'+x.items.filter(function(i){return !i.del&&(dm||h.id===me||!i.priv);}).length+' items · '+esc(num(fv(x,'goud',0),0))+' gp</span>':'')+'</span>';
-    r+=x?'<span class="phw"><span><b>'+(hp===null?'—':hp)+(hpm?'/'+hpm:'')+'</b> · AC '+esc(fv(x,'ac','—'))+'</span>'+(hpm?'<span class="mini"><i style="width:'+pct+'%;background:'+hpKleur(pct)+'"></i></span>':'')+'</span>':'<span class="muted">Synct nog niet</span>';
+    var hv=x?vormVan(h.id,x):h,hp=num(fv(x,FK(x,'hp'),''),null),hpm=num(fv(x,FK(x,'hpmax'),''),0),pct=hpm>0&&hp!==null?Math.max(0,Math.min(100,Math.round(hp/hpm*100))):0;
+    var r='<div class="prij'+(h.id===me?' ik':'')+'"><button class="kopknop" aria-expanded="'+open+'" onclick="togglePH(\''+h.id+'\')">'+av(h.id,40)+'<span class="grow"><span class="nm">'+esc(hv.naam)+(h.id===me?' <span class="chip zee">jij</span>':'')+'</span><span class="nt">'+esc(h.speler)+' · '+esc(kortKlasse(hv.klasse))+'</span>'+(x?'<span class="nt tabletje">'+x.items.filter(function(i){return !i.del&&(dm||h.id===me||!i.priv);}).length+' items · '+esc(num(fv(x,'goud',0),0))+' gp</span>':'')+'</span>';
+    r+=x?'<span class="phw"><span><b>'+(hp===null?'—':hp)+(hpm?'/'+hpm:'')+'</b> · AC '+esc(fv(x,FK(x,'ac'),'—'))+'</span>'+(hpm?'<span class="mini"><i style="width:'+pct+'%;background:'+hpKleur(pct)+'"></i></span>':'')+'</span>':'<span class="muted">Synct nog niet</span>';
     r+='</button>';
     if(open&&x){
       var items=x.items.filter(function(i){return !i.del&&(dm||h.id===me||!i.priv);}),sheets=x.sheets.filter(function(s){return !s.del&&s.up;});
@@ -1162,7 +1174,7 @@ function gevHaal(){
 }
 function gevMijnIdx(){var me=heroId();if(!GEV||!me||me==='dm')return -1;for(var i=0;i<GEV.volgorde.length;i++)if(GEV.volgorde[i].held===me)return i;return -1;}
 function gevVolgende(){var v=GEV.volgorde,n=v.length,b=num(GEV.beurt,0);for(var k=1;k<=n;k++){var j=(b+k)%n;if(!v[j].uit)return j;}return -1;}
-function gevNaam(x){if(x.held){var h=heroInfo(x.held);return h?h.naam.split(' ')[0]:x.held;}return x.naam||'?';}
+function gevNaam(x){if(x.held){return kortNaam(x.held,x.held===heroId()?inv():party[x.held]);}return x.naam||'?';}
 function toonGevecht(){
   var el=$('gevbalk');if(!el)return;
   if(!syncOn()||!gevActief()){el.innerHTML='';if(gevOpen)sluitGevecht();gevVolgendeWasIk=false;return;}

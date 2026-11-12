@@ -1,4 +1,4 @@
-var CACHE='odl-shell-v20';
+var CACHE='odl-shell-v21';
 var SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./statblokken.json'];
 
 self.addEventListener('install',function(e){

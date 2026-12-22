@@ -359,6 +359,19 @@
     .gv-row > :nth-child(4) { grid-area:c; } .gv-row > :nth-child(5) { grid-area:x; }
     .gv-beurt b { font-size:22px; } .gv-volg { width:100%; justify-content:center; }
   }
+  .gi-ov { position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:60; display:flex; align-items:flex-start; justify-content:center; padding:12px; overflow-y:auto; }
+  .gi-ov[hidden] { display:none; }
+  .gi-box { background:var(--vlak); color:var(--inkt); border-radius:16px; padding:18px; width:100%; max-width:640px; }
+  .gi-box h2 { font-family:var(--font-titel); font-size:24px; line-height:1.15; margin:0 0 4px; }
+  .gi-box p { font-size:14px; line-height:1.45; color:var(--inkt2); margin:0 0 12px; }
+  .gi-lijst { display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; }
+  .gi-rij { display:flex; align-items:center; gap:10px; min-height:52px; min-width:0; }
+  .gi-rij .t { flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.2; }
+  .gi-rij .t b { font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .gi-rij .t small { font-size:13px; color:var(--inkt3); }
+  .gi-rij input { width:76px; flex:none; height:48px; font-size:20px; font-weight:700; text-align:center; border:1px solid var(--lijn); border-radius:10px; background:var(--vlak2); color:var(--inkt); font-family:inherit; }
+  .gi-knop { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:16px; }
+  .gi-knop .gv-volg:disabled { opacity:.45; cursor:default; }
+  @media (max-width:520px) { .gi-lijst { grid-template-columns:1fr; gap:4px; } .gi-knop > button { width:100%; justify-content:center; } }
   /* ---- END GEVECHT ---- */
   /* ---- VERHAAL ---- (herontwerp fase 1–2) */
   body.vh-wide .wrap { max-width:1400px; }
@@ -848,7 +861,7 @@
           <div class="gv-ronde"><small>Ronde</small><b id="gv-r">–</b></div><span id="gv-sp" class="gv-sp"></span>
           <div class="gv-beurt"><small>Aan de beurt</small><b id="gv-naam">Nog niet gestart</b></div>
           <span style="flex:1"></span>
-          <button class="vh-knop" onclick="sortByInit()">Sorteer</button><button class="vh-knop" id="gv-einde" onclick="gvEinde()">Einde gevecht</button>
+          <button class="vh-knop" id="gv-inib" onclick="giOpen('live')">Initiative</button><button class="vh-knop" id="gv-opn" onclick="giOpen('opnieuw')">Opnieuw</button><button class="vh-knop" onclick="sortByInit()">Sorteer</button><button class="vh-knop" id="gv-einde" onclick="gvEinde()">Einde gevecht</button>
           <button class="gv-volg" onclick="nextTurn()"><span id="gv-volgtxt">Volgende beurt</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>
         <div id="gv-herinner"></div>
@@ -866,7 +879,7 @@
         <div><label>HP</label><input id="ci-hp" type="number" placeholder="30"/></div>
         <div style="padding-bottom:0;display:flex;align-items:flex-end;"><button class="btn p" onclick="addMonster()" style="width:100%;">+ Monster</button></div>
       </div>
-      <button class="btn s" onclick="addAllPlayers()" style="margin-top:10px;width:100%;">+ Alle helden (je vult per speler de initiative in)</button>
+      <button class="btn s" onclick="addAllPlayers()" style="margin-top:10px;width:100%;">Initiative van alle helden invullen</button>
     </div>
     <div class="card" id="fz-card" style="margin-bottom:12px;">
       <div class="fz-head">
@@ -886,6 +899,7 @@
 </div>
 <div id="fz-toast" class="fz-toast"></div>
 <div id="bt-toast" class="fz-toast"></div>
+<div id="gi-pop" class="gi-ov" hidden onclick="if(event.target===this)giClose()"><div class="gi-box" role="dialog" aria-modal="true" aria-label="Initiative" id="gi-box"></div></div>
 <div id="mi-pop" class="mi-ov" hidden onclick="if(event.target===this)miClose()"><div class="mi-box" role="dialog" aria-modal="true" aria-label="Magisch item"><div class="mi-top"><input id="mi-q" type="search" placeholder="Zoek een magisch item…" autocomplete="off" aria-label="Zoek een magisch item"><button class="btn s" onclick="miClose()" aria-label="Sluiten">✕</button></div><div id="mi-res" class="mi-res"></div><div id="mi-body" class="mi-body"></div></div></div>
 
 <script>
@@ -1864,6 +1878,7 @@ function fzRoll(){
 }
 function fzAdd(id,gi,ei,count,quiet){
   var g=FOES[id]&&FOES[id][gi],e=g&&g.c[ei];if(!e)return[];
+  gvFris();
   var st=fzStat(e),base=e.n||st.n,mod=parseInt(st.dex)||0,out=[];
   for(var k=0;k<count;k++){
     var same=S.combat.combatants.filter(function(c){return c.base===base;});
@@ -1913,6 +1928,7 @@ function addMonster(){
   var init=parseInt(document.getElementById('ci-init').value)||0;
   var hp=parseInt(document.getElementById('ci-hp').value)||10;
   if(!name){document.getElementById('ci-name').focus();return;}
+  gvFris();
   S.combat.combatants.push({id:Date.now()+'_'+Math.random(),name:name,init:init,hp:hp,maxHp:hp,isPlayer:false,active:true});
   document.getElementById('ci-name').value='';
   document.getElementById('ci-init').value='';
@@ -1921,19 +1937,84 @@ function addMonster(){
   document.getElementById('ci-name').focus();
 }
 
-function addAllPlayers(){
-  var added=0;
-  for(var i=0;i<S.players.length;i++){
-    var p=S.players[i];
-    var pname=p.name?p.player+' ('+p.name+')':p.player;
-    var existing=S.combat.combatants.find(function(c){return c.playerId===i;});
-    if(existing)continue;
-    var init=parseInt(prompt('Initiative voor '+pname+'?','')||'0')||0;
-    var maxhp=parseInt(p.hp)||20;
-    S.combat.combatants.push({id:'pl_'+i,playerId:i,name:pname,init:init,hp:maxhp,maxHp:maxhp,isPlayer:true,active:true});
-    added++;
+function addAllPlayers(){giOpen(S.combat.current<0?'start':'live');}
+
+/* ----- gevecht starten, herstarten en initiative in één scherm ----- */
+var GI={mode:null};
+function gvVij(){return S.combat.combatants.filter(function(c){return !c.isPlayer;});}
+function gvDood(c){return !c.active||c.hp<=0;}
+// is wat in de lijst staat een afgelopen gevecht?
+function gvOud(){
+  if(S.combat.current>=0)return false;
+  var v=gvVij();return !!S.combat.klaar||(v.length>0&&v.every(gvDood));
+}
+// vijanden weg, helden blijven; hun initiative wordt opnieuw gevraagd
+function gvLeeg(){
+  var cs=S.combat.combatants.filter(function(c){return c.isPlayer;});
+  cs.forEach(function(c){c.active=true;delete c.cond;});
+  S.combat={combatants:cs,current:-1,round:0,vraag:true};GV.sel=null;
+}
+function gvFris(){if(gvOud())gvLeeg();}
+function gvCmp(a,b){return (b.init-a.init)||((b.isPlayer?1:0)-(a.isPlayer?1:0))||((b.dex||0)-(a.dex||0));}
+function gvTegen(){
+  var n={},o=[];gvVij().forEach(function(c){var k=c.base||c.name;if(!n[k]){n[k]=0;o.push(k);}n[k]++;});
+  return o.map(function(k){return vhE(k)+(n[k]>1?' ×'+n[k]:'');}).join(', ');
+}
+function giOpen(mode){
+  if(mode==='start'&&gvOud()&&gvVij().length)mode='opnieuw';
+  if(mode==='live'&&S.combat.current<0)mode='start';
+  GI.mode=mode;
+  var vul=mode==='live'||(mode==='start'&&!S.combat.vraag),teg=gvTegen();
+  var h='<h2>'+(mode==='opnieuw'?'Gevecht opnieuw':mode==='live'?'Initiative aanpassen':'Nieuw gevecht')+'</h2><p>'+(teg?'Tegen '+teg+'. ':'Nog geen vijanden in de lijst. ')+
+    (mode==='opnieuw'?'Vijanden krijgen volle HP en een nieuwe worp. ':'')+'Leeg = doet niet mee.</p><div class="gi-lijst">';
+  S.players.forEach(function(p,i){
+    var nm=p.name||p.player,hk=heroKey(nm),c=S.combat.combatants.find(function(x){return x.playerId===i;});
+    h+='<label class="gi-rij"><span class="gv-ic" style="background:var(--h-'+(hk||'ox')+');color:var(--h-op)">'+vhE(hk?hk.charAt(0).toUpperCase()+hk.charAt(1):nm.slice(0,2))+'</span><span class="t"><b>'+vhE(nm)+'</b><small>'+vhE(p.player)+'</small></span><input type="number" data-gi="'+i+'" value="'+(vul&&c?c.init:'')+'" aria-label="Initiative '+vhE(nm)+'" oninput="giTel()" onkeydown="giKey(event)" onfocus="this.select()" enterkeyhint="next"></label>';
+  });
+  h+='</div><div class="gi-knop"><button class="vh-knop" onclick="giClose()">Annuleer</button><button class="gv-volg" id="gi-ok" onclick="giOk()"></button></div>';
+  document.getElementById('gi-box').innerHTML=h;document.getElementById('gi-pop').hidden=false;giTel();
+  var f=giVelden().filter(function(x){return x.value==='';})[0];if(f)f.focus();
+}
+function giVelden(){return Array.prototype.slice.call(document.querySelectorAll('#gi-box input[data-gi]'));}
+function giClose(){document.getElementById('gi-pop').hidden=true;GI.mode=null;}
+function giTel(){
+  var n=giVelden().filter(function(x){return !isNaN(parseInt(x.value,10));}).length,b=document.getElementById('gi-ok');
+  b.disabled=!n;b.textContent=GI.mode==='live'?'Opslaan':(n?'Start ronde 1 · '+n+(n===1?' held':' helden'):'Vul de initiative in');
+}
+function giKey(e){
+  if(e.key!=='Enter')return;e.preventDefault();
+  var v=giVelden(),i=v.indexOf(e.target);if(i<v.length-1)v[i+1].focus();else e.target.blur();
+}
+function giOk(){
+  var C=S.combat,mode=GI.mode,cur=C.current>=0?C.combatants[C.current]:null,wis=C.current;
+  if(mode==='opnieuw')gvVij().forEach(function(c){
+    c.hp=c.maxHp;c.active=true;delete c.cond;
+    if(c.roll!==undefined){c.roll=fzRoll();c.init=c.roll+(c.mod||0);}
+  });
+  giVelden().forEach(function(el){
+    var i=+el.dataset.gi,p=S.players[i],n=parseInt(el.value,10),c=C.combatants.find(function(x){return x.playerId===i;});
+    if(isNaN(n)){if(c)C.combatants.splice(C.combatants.indexOf(c),1);return;}
+    if(c&&mode==='live'&&c.init===n)return;
+    if(c)C.combatants.splice(C.combatants.indexOf(c),1);
+    else{var mh=parseInt(p.hp,10)||20;c={id:'pl_'+i,playerId:i,name:p.name?p.player+' ('+p.name+')':p.player,hp:mh,maxHp:mh,isPlayer:true,active:true};}
+    c.init=n;delete c.roll;
+    if(mode!=='live'){c.active=true;delete c.cond;}
+    var pos=C.combatants.findIndex(function(o){return gvCmp(c,o)<0;});
+    C.combatants.splice(pos<0?C.combatants.length:pos,0,c);
+  });
+  if(mode==='live'){
+    var ix=C.combatants.indexOf(cur);
+    C.current=ix>=0?ix:Math.min(wis,C.combatants.length-1);
+  }else{
+    C.combatants.sort(gvCmp);C.round=1;
+    C.current=Math.max(0,C.combatants.findIndex(function(x){return x.active;}));
+    delete C.klaar;delete C.vraag;
   }
-  if(added>0){SS();rCombat();}
+  giClose();SS();rCombat();
+}
+function giKeuze(){
+  document.getElementById('gi-box').innerHTML='<h2>Er staat nog een gevecht open</h2><p>'+(S.combat.round?'Ronde '+S.combat.round+', tegen ':'Tegen ')+gvTegen()+'.</p><div class="gi-knop"><button class="vh-knop" onclick="giClose()">Annuleer</button><button class="vh-knop" onclick="giClose();vhStartFight(\'bij\')">Toevoegen aan dit gevecht</button><button class="gv-volg" onclick="giClose();vhStartFight(\'nieuw\')">Nieuw gevecht</button></div>';
+  document.getElementById('gi-pop').hidden=false;
 }
 
 function sortByInit(){
@@ -1957,12 +2038,12 @@ function setInit(idx){
 }
 
 function nextTurn(){
+  if(S.combat.current<0){giOpen('start');return;}
   var c=S.combat.combatants;
   if(!c.length)return;
   var active=c.filter(function(x){return x.active;});
   if(!active.length)return;
-  if(S.combat.current===-1){S.combat.current=0;S.combat.round=1;}
-  else {
+  {
     var idx=S.combat.current;
     idx++;
     while(idx<c.length && !c[idx].active)idx++;
@@ -2035,7 +2116,12 @@ function rCombat(){
   if(!spTok())spGevLabel('','');else if(c.current<0&&SPG.state!=='fout')spGevLabel('','');else if(c.current>=0&&!SPG.state)spGevLabel('','Spelers zien dit');
   var cur=c.current>=0?cs[c.current]:null;
   document.getElementById('gv-naam').textContent=cur?(gvSpeler(cur)?(gvSpeler(cur).name||cur.name):cur.name):(cs.length?'Nog niet gestart':'Niemand in de tracker');
-  document.getElementById('gv-volgtxt').textContent=c.current<0?'Start gevecht':'Volgende beurt';
+  var oud=gvOud()&&gvVij().length>0;
+  if(!cur&&oud)document.getElementById('gv-naam').textContent='Gevecht voorbij';
+  document.getElementById('gv-volgtxt').textContent=c.current<0?(oud?'Zelfde gevecht opnieuw':'Start gevecht'):'Volgende beurt';
+  document.getElementById('gv-opn').style.display=c.current>=0&&gvVij().length?'':'none';
+  document.getElementById('gv-inib').style.display=c.current>=0?'':'none';
+  document.getElementById('gv-einde').style.display=c.current>=0?'':'none';
   // rondeherinnering uit de scène
   var hh='',sc=(c.scene&&VH.d)?VH.d.byId[c.scene]:null;
   if(sc){
@@ -2165,7 +2251,7 @@ function gvEinde(){
   var btn=document.getElementById('gv-einde');
   if(btn&&btn.dataset.armed!=='1'){btn.dataset.armed='1';btn.textContent='Zeker? Tik nogmaals';setTimeout(function(){if(btn.dataset.armed==='1'){btn.dataset.armed='0';btn.textContent='Einde gevecht';}},3000);return;}
   if(btn){btn.dataset.armed='0';btn.textContent='Einde gevecht';}
-  S.combat.current=-1;S.combat.round=0;SS();rCombat();
+  S.combat.current=-1;S.combat.round=0;S.combat.klaar=true;SS();rCombat();
 }
 function gvSpelOpt(x){
   if(x.isPlayer)return '';
@@ -2518,6 +2604,7 @@ function vhSbHtml(b){
 // vijanden naar de initiative tracker (zelfde vorm als fzAdd)
 function vhToCombat(v,quiet){
   var b=VH.sb[v.k];if(!b)return[];
+  gvFris();
   var base=v.naam||b.n,mod=(b.dex!==undefined?b.dex:Math.floor((b.ab[1]-10)/2)),ac=parseInt(b.ac,10)||10,hp=b.hpn||parseInt(b.hp,10)||1,out=[];
   if(!S.combat.scene)S.combat.scene=VH.sel;
   for(var k=0;k<(v.q||1);k++){
@@ -2531,13 +2618,17 @@ function vhToCombat(v,quiet){
   if(!quiet){SS();fzToast(out);}
   return out;
 }
-function vhStartFight(){
+function vhStartFight(hoe){
+  if(!hoe&&!gvOud()&&gvVij().length){giKeuze();return;}
+  var bij=hoe==='bij',liep=S.combat.current>=0;
+  if(!bij)gvLeeg();
   var s=VH.d.byId[VH.sel],vs=(s.vijanden||[]).filter(function(v){return VH.sb[v.k];});
   var f=vs.filter(function(v){return !v.opt;});if(!f.length)f=vs;
   S.combat.scene=VH.sel;
   var out=[];f.forEach(function(v){out=out.concat(vhToCombat(v,true));});
   if(out.length)GV.sel=out[0].id;
-  SS();ST('combat');fzToast(out);
+  SS();ST('combat');
+  if(bij&&liep)fzToast(out);else giOpen('start');
 }
 function vhRenderSbList(){
   var sb=VH.sb,keys=Object.keys(sb).sort(function(a,b){return sb[a].n.localeCompare(sb[b].n);});

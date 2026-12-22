@@ -23,7 +23,7 @@
       "klasse": "Artificer 3",
       "vormen": [
         { "id": "reed", "knop": "Sirius", "naam": "Dr. Sirius Reed", "ras": "Elf", "klasse": "Artificer 3" },
-        { "id": "smash", "knop": "???", "naam": "???", "ras": "???", "klasse": "???" }
+        { "id": "smash", "knop": "Smash", "naam": "Smash", "ras": "Goliath", "klasse": "Barbarian 3" }
       ]
     },
     { "id": "ox", "naam": "Ox", "speler": "Laura", "ras": "Thylean Minotaur", "klasse": "Barbarian 3" },
@@ -110,7 +110,7 @@
       "titel": "Wat gebeurde er met Sirius?",
       "status": "open vraag",
       "bron": "Sessie 6",
-      "tekst": "In het gevecht in de feestzaal veranderde Sirius in een enorme, grijze, monsterlijke gedaante die nauwelijks oog had voor de groep en zich op de gygan stortte. Daarna werd hij weer zichzelf. De Zeven waren geschokt. Wat was dat?"
+      "tekst": "In het gevecht in de feestzaal veranderde Sirius in een enorme, grijze, monsterlijke gedaante die nauwelijks oog had voor de groep en zich op de gygan stortte. Daarna werd hij weer zichzelf. Na de Rock of Estor legde Sirius uit dat het Smash is, bijna een aparte persoon die hij niet echt in de hand heeft: noem hem Smash en daag hem niet uit. Waar Smash vandaan komt, weten de Zeven niet."
     },
     {
       "titel": "Waarom wil Lutheria Orelle dood?",
@@ -227,26 +227,21 @@
   ],
   "buit": [
     { "item": "Verzilverde speer", "bij": "Orelle", "bron": "Grot van het monsterlijke zwijn (van een dode jager)" },
-    { "item": "Potion of Healing", "bij": "iedereen (1 per held)", "bron": "Versi, the Oracle" },
-    { "item": "Potion of Healing ×6", "bij": "party", "bron": "Vertrekken van Proteus" },
+    { "id": "b:potion-of-healing~versi-the-oracle", "item": "Potion of Healing", "bij": "iedereen (1 per held)", "bron": "Versi, the Oracle" },
     { "item": "Koperen sleutel", "bij": "Orelle", "bron": "Zaal met de geanimeerde zwaarden" },
     { "item": "Bericht van Sydon aan Heleka", "bij": "party", "bron": "Spullen van Heleka" },
     { "item": "Pike van de centaur hero", "bij": "Orelle", "bron": "Weg naar Estoria" },
-    { "item": "Darmen van de priester (voor luitsnaren)", "bij": "Apollodorus", "bron": "Temple of the Oracle" },
     { "item": "Madon-paddenstoelen", "bij": "party", "bron": "Paddenstoelengrot, Mossy Temple" },
     { "item": "Ethereum-planten en aconite", "bij": "party", "bron": "Ondergrondse tuin, Mossy Temple" },
-    { "item": "Sunril-bessen (werken als goodberries; een deel ging op na het gevecht met de maenads)", "bij": "party", "bron": "Ondergrondse tuin, Mossy Temple" },
     { "item": "Horn of Balmytria", "bij": "Dragini", "bron": "Feestzaal, Mossy Temple (voor Queen Vallus in Mytros)" },
     { "item": "Shortbow of Cupidity", "bij": "Kyrenos", "bron": "Demetria" },
     { "item": "Demetria's ring", "bij": "Apollodorus", "bron": "Demetria" },
     { "item": "Burnished Dragonlord coin (Xander / de Ultros)", "bij": "Orelle", "bron": "Aesop — tol voor Damon" },
-    { "item": "Sieraden: 2 beschadigde kettingen (~50 gp per stuk), 2 intacte ringen, 2 beschadigde ringen (halve waarde)", "bij": "party", "bron": "Kist in Demetria's kamer (één ketting ging naar de smid voor Orelles harnas)" },
     { "item": "Studded leather armor", "bij": "Orelle", "bron": "Laten maken in Estoria" },
     { "item": "Nieuwe quarterstaff", "bij": "Dragini", "bron": "Gekocht in Estoria" },
     { "item": "Javelin of Lightning", "bij": "Kyrenos", "bron": "Familie-erfstuk van Thericles, gegeven door Corinna" },
-    { "item": "Verborgen polsmessen", "bij": "iedereen", "bron": "Volkan's Hall" },
     { "item": "Pythor's Hammer", "bij": "Sirius (voorlopig)", "bron": "Geschenk van King Pythor na de Rock of Estor" },
     { "item": "Scroll of Revivify", "bij": "Sirius", "bron": "Volkan, voor onderweg" },
-    { "item": "Ivoren hoorn", "bij": "party", "bron": "Hukar — blazen aan de oever van de Arkelon" }
+    { "item": "Ivoren hoorn", "bij": "Sirius", "bron": "Hukar — blazen aan de oever van de Arkelon" }
   ]
 }

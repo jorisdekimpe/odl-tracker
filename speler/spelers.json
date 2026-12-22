@@ -1,14 +1,14 @@
 {
   "versie": 2,
-  "bijgewerkt": "2026-12-14",
+  "bijgewerkt": "2026-12-22",
   "level": 3,
   "dmPinHash": "af8dce31b58609cd0d49080f3202d18e0adfb46788f58c6fc294775a44a26db4",
   "recapLink": "https://homebrewery.naturalcrit.com/share/bSZt6RG0z2HH",
   "waar": {
-    "sessie": 8,
-    "titel": "Surviving the Rock of Estor",
-    "plek": "Estoria",
-    "tekst": "De Zeven overleefden de nacht op de Rock of Estor; Anora is veilig. Pythor gaf hen zijn hamer en kondigde een week feest af. Volkan gaf de wapens, de Horn of Balmytria en een Scroll of Revivify terug, en wist nog iets van een lift in de mijnen met een wachtwoord \"iets met draken\" en een Forgekeeper die niet van dwergen houdt. De Mithral Forge lonkt meer dan Telamok."
+    "sessie": 9,
+    "titel": "Into the Mithral Mountains",
+    "plek": "Troglodietengrotten bij de Great Falls",
+    "tekst": "De Zeven verlieten Estoria langs de oude ertsweg, op zoek naar de Mithral Forge. Bij de Great Falls van Arkelon kozen ze de grotten in plaats van de mijngang. In een gevangenenput vonden ze een levende centaur in een kooi, gepord door troglodieten. Orelle wierp haar speer."
   },
   "helden": [
     { "id": "orelle", "naam": "Orelle", "speler": "Indy", "ras": "Thylean Siren", "klasse": "Fighter 3 (Hoplite)" },
@@ -37,7 +37,7 @@
       "tekst": "Het Orakel gaf de Zeven drie opdrachten om zich voor te bereiden op wat komt.",
       "stappen": [
         { "t": "Drink from the Horn of Balmytria — teruggehaald uit de Mossy Temple en eruit gedronken bij Aesop in Estoria.", "klaar": true },
-        { "t": "Rekindle the fires of the Mithral Forge — een legendarische dwergensmidse. De dwergen in de kopermijnen bij Estoria weten misschien waar ze ligt. In de Dragon's Tooth hoorden jullie dat de kopermijnen te weinig opbrengen en dat men daarom weer aan de oude Mithral Mines denkt, die een slechte reputatie hebben. Volkan herinnert zich een lift in de mijnen met een wachtwoord \"iets met draken\", en een Forgekeeper die nodig is om de smidse te wekken en niet van dwergen houdt.", "klaar": false },
+        { "t": "Rekindle the fires of the Mithral Forge — een legendarische dwergensmidse. De dwergen in de kopermijnen bij Estoria weten misschien waar ze ligt. In de Dragon's Tooth hoorden jullie dat de kopermijnen te weinig opbrengen en dat men daarom weer aan de oude Mithral Mines denkt, die een slechte reputatie hebben. Volkan herinnert zich een lift in de mijnen met een wachtwoord \"iets met draken\", en een Forgekeeper die nodig is om de smidse te wekken en niet van dwergen houdt. Bij de Great Falls splitst de weg: één gang leidt de Mithral Mines in, de andere naar de troglodietengrotten. De Zeven namen de grotten.", "klaar": false },
         { "t": "Claim the weapons of the Dragonlords — begraven met hun eigenaars in de necropolis van Telamok, hoog in de Mithral Mountains. Damon bewaakt de brug en laat enkel door tegen één burnished Dragonlord coin; die hebben jullie van Aesop. Betalen, niet forceren, bedriegen of omheen gaan. Aesop vroeg het graf van zijn mentor Adonis Neurdagon onaangeroerd te laten. Gerucht in de Dragon's Tooth: een groep krijgers trok naar de Necropolis en kwam nooit terug.", "klaar": false }
       ]
     },
@@ -63,7 +63,23 @@
       "titel": "Sydons centaurenwarbands",
       "status": "actief",
       "bron": "Misha & Mosho",
-      "tekst": "Misha ging met Sydon spreken en zei daarna dat er centaurenwarbands op komst waren. De Zeven vertrokken vroeg; een centaur hero ligt al dood langs de weg. Bij het offer op de Rock of Estor stond een grote groep centauren aan de overkant van de rivier toe te kijken."
+      "tekst": "Misha ging met Sydon spreken en zei daarna dat er centaurenwarbands op komst waren. De Zeven vertrokken vroeg; een centaur hero ligt al dood langs de weg. Bij het offer op de Rock of Estor stond een grote groep centauren aan de overkant van de rivier toe te kijken. Op de weg naar de Great Falls omsingelde Hukars groep de Zeven: Sydon had hun bevolen aan te vallen, maar Hukar weigerde."
+    },
+    {
+      "titel": "Hukars vermiste centauren",
+      "status": "actief",
+      "bron": "Hukar",
+      "tekst": "Troglodieten hebben de grotten bij de Great Falls ingenomen, en twee centauren uit Hukars groep zijn daar verdwenen.",
+      "stappen": [
+        { "t": "Ontdek wat er met de twee centauren gebeurd is. In een gevangenenput hangt een half verbrand centaurenlichaam boven een vuur en zit een levende centaur in een kooi.", "klaar": false },
+        { "t": "Blaas op de ivoren hoorn aan de oever van de Arkelon.", "klaar": false }
+      ]
+    },
+    {
+      "titel": "\"That's one\"",
+      "status": "open vraag",
+      "bron": "Sessie 9",
+      "tekst": "Bij de aanval van Gaius stierf Orelle door een klap van boven. Toen keerde het leven terug, en een vrouwenstem lachte: \"That's one.\" Niemand begreep wat er gebeurd was, ook Orelle niet. Wiens stem was dat, en wat wordt er geteld?"
     },
     {
       "titel": "De dwergen van Estoria",
@@ -174,11 +190,16 @@
     { "naam": "Lorius (Loreus)", "wie": "Een sater die de Zeven ontmoetten in een groene grot onder de tempel, samen met een nimf en twee andere saters. Waarschuwde voor Demetria en vertelde over haar zus, Estor Arkelander en hoe Demetria bij Lutheria terechtkwam. Na de Nursing Chamber niet meer gezien.", "waar": "Mossy Temple", "houding": "vriendelijk", "status": "ontmoet", "eerst": "Sessie 4", "lore": "Nieuwsgierig naar stervelingen, en vooral naar helden." },
     { "naam": "Demetria", "wie": "Heerste over de Mossy Temple en lokte tieners uit Estoria met beloften van rijkdom, schoonheid en roem. Haar zus, een dryade, stierf toen Estor Arkelander haar eik liet kappen voor een schip; uit rouw werd haat, en zo kwam ze bij Lutheria. In de feestzaal zei ze Orelle dat Lutheria haar naam kent, en herkende ze Dragini van vijf eeuwen geleden. Gedood door Kyrenos.", "waar": "Mossy Temple, feestzaal", "houding": "vijandig", "status": "dood", "eerst": "Sessie 4" },
     { "naam": "De gygan van de feestzaal (naamloos)", "wie": "Een gygan met één oog en zes armen die bij Demetria stond. Doodde het meisje dat Demetria aanviel en velde Ox. Na Demetria's dood bood hij de Zeven de keuze om te stoppen; de wapens gingen neer en hij vertrok.", "waar": "Onbekend (verliet de Mossy Temple)", "houding": "neutraal", "status": "ontmoet", "eerst": "Sessie 6" },
-    { "naam": "Commander Gaius", "wie": "Zwaar gepantserde bevelhebber van de Orde van Sydon, met zeven kapiteins in Pythors paleis. Onderhandelde met Pythor over Anora's offer en aanvaardde dat de Zeven haar plaats innamen. Bracht hen onder begeleiding naar de Rock of Estor. Hield bij zonsopgang woord (\"An oath is an oath\") en liet de Zeven gaan.", "lore": "De Orde van Sydon zijn zeloten die Sydon boven alle goden vereren. Hun gelederen zijn gevuld met zwaar gepantserde paladins in cerulean mantels met gouden gespen. Ze zijn erom bekend heiligdommen van de Five te vernielen.", "waar": "Estoria", "houding": "vijandig", "status": "ontmoet", "eerst": "Sessie 7" },
+    { "naam": "Commander Gaius", "wie": "Zwaar gepantserde bevelhebber van de Orde van Sydon, met zeven kapiteins in Pythors paleis. Onderhandelde met Pythor over Anora's offer en aanvaardde dat de Zeven haar plaats innamen. Bracht hen onder begeleiding naar de Rock of Estor. Hield bij zonsopgang woord (\"An oath is an oath\") en liet de Zeven gaan. Dook daarna op de weg naar de Great Falls op, op een zilveren draak, en eiste dat ze zich aan Sydon onderwierpen. Zijn stem veranderde, alsof Sydon door hem sprak. Bij die aanval stierf Orelle, waarna ze weer tot leven kwam.", "lore": "De Orde van Sydon zijn zeloten die Sydon boven alle goden vereren. Hun gelederen zijn gevuld met zwaar gepantserde paladins in cerulean mantels met gouden gespen. Ze zijn erom bekend heiligdommen van de Five te vernielen.", "waar": "Estoria", "houding": "vijandig", "status": "ontmoet", "eerst": "Sessie 7" },
     { "naam": "Delphion", "wie": "Oude veteraan met wit haar en een getekend gezicht, waard van The Dragon's Tooth tegenover Volkan's Hall. Herkende de Zeven en gaf hen gratis drank.", "waar": "Estoria — The Dragon's Tooth", "houding": "vriendelijk", "status": "ontmoet", "eerst": "Sessie 7" },
     { "naam": "De dwergen van Estoria", "wie": "Drie dwergen in de Dragon's Tooth (een heet misschien Belok). Hun families werden zo'n twee eeuwen geleden uit de Mithral Mines verdreven. Ze bieden 10 gp per dwergenschedel uit de mijnen.", "waar": "Estoria — The Dragon's Tooth", "houding": "vriendelijk", "status": "ontmoet", "eerst": "Sessie 7" },
     { "naam": "Harpijen", "wie": "Drie harpijen die tijdens het offer boven op de Rock of Estor landden en toekeken. Wie ze stuurde, weten de Zeven niet.", "waar": "Rock of Estor", "houding": "onbekend", "status": "ontmoet", "eerst": "Sessie 7" },
-    { "naam": "Basilisken", "wie": "Vier basilisken die uit een opening in de Rock of Estor kropen. Wie in hun ogen kijkt, verandert langzaam in steen. Alle vier verslagen; Smash doodde de laatste.", "waar": "Rock of Estor", "houding": "vijandig", "status": "ontmoet", "eerst": "Sessie 7" },
+    { "naam": "Basilisken", "wie": "Vier basilisken die uit een opening in de Rock of Estor kropen. Wie in hun ogen kijkt, verandert langzaam in steen. Alle vier verslagen; Smash doodde de laatste.", "waar": "Rock of Estor", "houding": "vijandig", "status": "dood", "eerst": "Sessie 7" },
+    { "naam": "Hukar", "wie": "Aanvoerder van twaalf centauren die de Zeven op de oude ertsweg omsingelden. Sydon had hem bevolen aan te vallen, maar hij koos ervoor dat niet te doen. Waarschuwde voor de troglodieten, mist twee van zijn centauren en gaf de Zeven een ivoren hoorn.", "waar": "Steppe bij de Great Falls", "houding": "vriendelijk", "status": "ontmoet", "eerst": "Sessie 9" },
+    { "naam": "Zilveren draak (naamloos)", "wie": "De draak waarop Commander Gaius kwam aanvliegen toen hij de Zeven onderweg aanviel.", "waar": "Bij Commander Gaius", "houding": "vijandig", "status": "ontmoet", "eerst": "Sessie 9" },
+    { "naam": "Troglodieten", "wie": "Stinkende grotbewoners die de grotten bij de Great Falls hebben ingenomen. Ze kunnen zich camoufleren tegen de rotswand. De Zeven versloegen er drie en een grotere brute bij de waterval, en daarna vier in een hinderlaag. In de gevangenenput kwellen ze een centaur.", "waar": "Grotten bij de Great Falls", "houding": "vijandig", "status": "ontmoet", "eerst": "Sessie 9" },
+    { "naam": "Gevangen centaur (naamloos)", "wie": "Zit in een ruwe houten kooi in de gevangenenput, waar troglodieten hem met puntige stokken porren. Wellicht een van Hukars vermiste centauren.", "waar": "Troglodietengrotten, gevangenenput", "houding": "onbekend", "status": "ontmoet", "eerst": "Sessie 9" },
+    { "naam": "Kentimane", "wie": "De Hundred-Handed, een oude Titan. Apollodorus herkende de vier reusachtige stenen handen bij de Great Falls als de zijne. Orelle liet bij een van de handen een klein offer achter.", "waar": "—", "houding": "onbekend", "status": "bij naam", "eerst": "Sessie 9" },
     { "naam": "Damon", "wie": "Wachter van de brug naar de Necropolis van Telamok. Stond ooit aan de zijde van Xander. Spreekt niet meer en vraagt enkel tol: één burnished Dragonlord coin.", "waar": "Brug naar de Necropolis van Telamok", "houding": "onbekend", "status": "bij naam", "eerst": "Sessie 6" },
     { "naam": "King Acastus", "wie": "Koning van Mytros, een Arkelander. Wil de Orde van de Dragonlords herstellen. Aesop wil niet dat de Hoorn bij hem belandt en vermoedt dat hij van de Ultros weet. Gerucht in de Dragon's Tooth: er zouden draken boven zijn land vliegen.", "waar": "Mytros", "houding": "onbekend", "status": "bij naam", "eerst": "Sessie 6" },
     { "naam": "Adonis Neurdagon", "wie": "Aesops oude mentor, begraven in de Necropolis van Telamok. Aesop vroeg zijn graf onaangeroerd te laten.", "waar": "Necropolis van Telamok", "houding": "onbekend", "status": "bij naam", "eerst": "Sessie 6" },
@@ -201,7 +222,8 @@
     { "num": "5", "titel": "Beneath the Mossy Temple", "tekst": "Het gebroken schild toont Estor Arkelander, met buigende gygans aan zijn voeten. Orelles offer en gebed aan Sydon houden twee gargoyle-wachters stil (tot ongenoegen van Kyrah). In de grotten: kruiden en Sunril-bessen geoogst, Sostrates gered van goatlings, acht stonede tieners gevonden in een paddenstoelengrot. Lorius vertelt hoe Estor de boom van Demetria's zus liet kappen voor een schip, en hoe haar rouw haar bij Lutheria bracht. In de Nursing Chamber drijven twee maenads Dragini tegen de groep: Orelle, Apollodorus en Sirius gaan neer, maar de Zeven houden stand." },
     { "num": "6", "titel": "The Horn of Balmytria", "tekst": "Acht uur rust in het donker, terwijl iets enorms met één oog door de gang trok. In de keuken doodt Orelle twee goatlings; in Demetria's kamer breekt Ox een kist open en Sirius verbrandt een boek in mensenhuid. In de feestzaal: Demetria, een gygan en vier meisjes rond een tafel van levende eik, met de Horn of Balmytria erop. Demetria zegt Orelle dat Lutheria haar naam kent, en herkent Dragini als iemand die vijf eeuwen geleden met Estor Arkelander reed. Een meisje valt Demetria aan en sterft door de speer van de gygan. In het gevecht verandert Sirius in een grijze, monsterlijke gedaante die de groep niet herkent; Kyrenos doodt Demetria met één slag. De gygan laat de Zeven gaan. Zeventien jongeren gaan mee naar Estoria. Uit de Hoorn gedronken: de Ultros en de Antikythera. Aesop vraagt de Hoorn aan Queen Vallus te geven, niet aan Acastus, en geeft een munt voor Damon." },
     { "num": "7", "titel": "The Rock of Estor", "tekst": "Corinna bedankt de Zeven nog eens en geeft Kyrenos namens haar vader Thericles de Javelin of Lightning. In het paleis onderhandelt Commander Gaius van de Orde van Sydon met Pythor over Anora; de Zeven bieden zich aan in haar plaats en Gaius aanvaardt. Volkan maakt verborgen polsmessen. In de Dragon's Tooth trakteert Delphion en vangen de Zeven geruchten op, en hangen dwergen een oproep op voor schedels uit de Mithral Mines. De Zeven doorstaan de fouillering, worden op de Rock of Estor vastgebonden en snijden zich los, net voor vier basilisken uit de rots kruipen. Ox grijpt er een vast, Dragini probeert ze met een waterspiegel hun eigen blik te laten vangen." },
-    { "num": "8", "titel": "Surviving the Rock of Estor", "tekst": "Kyrenos en Apollodorus gaan neer en komen terug met healing potions; Kyrenos legt de handen op Wauros. Smash verschijnt, weerstaat de blik van de basilisken en doodt de laatste. Als Ox hem vastgrijpt, slaat Smash terug; Orelle kalmeert hem met Charm Person en de hele groep zingt Soft Kitty. Terug als Sirius legt hij uit dat Smash bijna een aparte persoon is die hij niet in de hand heeft: noem hem Smash, en daag hem niet uit. Bij zonsopgang zegt Gaius \"An oath is an oath\" en laat hen gaan. Volkan haalt de Horn of Balmytria uit een onmogelijk diepe zak. Pythor geeft de Zeven zijn hamer en overweegt Anora als erfgenaam. Pythor houdt woord tegenover Sirius: de laatste die de verloren schat van de Dragonlords bezat, was Estor Arkelander, nu de ondode kapitein van het spookschip de Ultros. Volkan geeft een Scroll of Revivify mee en vertelt over een lift en een Forgekeeper in de Mithral Mines. Het feest begint." }
+    { "num": "8", "titel": "Surviving the Rock of Estor", "tekst": "Kyrenos en Apollodorus gaan neer en komen terug met healing potions; Kyrenos legt de handen op Wauros. Smash verschijnt, weerstaat de blik van de basilisken en doodt de laatste. Als Ox hem vastgrijpt, slaat Smash terug; Orelle kalmeert hem met Charm Person en de hele groep zingt Soft Kitty. Terug als Sirius legt hij uit dat Smash bijna een aparte persoon is die hij niet in de hand heeft: noem hem Smash, en daag hem niet uit. Bij zonsopgang zegt Gaius \"An oath is an oath\" en laat hen gaan. Volkan haalt de Horn of Balmytria uit een onmogelijk diepe zak. Pythor geeft de Zeven zijn hamer en overweegt Anora als erfgenaam. Pythor houdt woord tegenover Sirius: de laatste die de verloren schat van de Dragonlords bezat, was Estor Arkelander, nu de ondode kapitein van het spookschip de Ultros. Volkan geeft een Scroll of Revivify mee en vertelt over een lift en een Forgekeeper in de Mithral Mines. Het feest begint." },
+    { "num": "9", "titel": "Into the Mithral Mountains", "tekst": "Orelle haalt haar studded leather op en de Zeven verlaten Estoria door de North Gate, langs een oude ertsweg. Twaalf centauren onder leiding van Hukar omsingelen hen; Sydon beval hun aan te vallen, maar Hukar weigert. Hij mist twee centauren in de grotten van de troglodieten en geeft een ivoren hoorn mee. Verderop daalt Commander Gaius neer op een zilveren draak en eist dat ze zich aan Sydon onderwerpen. Een klap van boven doodt Orelle, maar het leven keert terug, en een vrouwenstem lacht: \"That's one.\" Bij de Great Falls van Arkelon herkent Apollodorus vier stenen handen als die van Kentimane. Wauros ruikt de troglodieten als eerste en velt hun brute. De Zeven kiezen de grotten boven de mijngang, overleven een hinderlaag en vinden een gevangenenput met een half verbrand centaurenlichaam en een levende centaur in een kooi. Orelle werpt haar speer." }
   ],
   "buit": [
     { "item": "Verzilverde speer", "bij": "Orelle", "bron": "Grot van het monsterlijke zwijn (van een dode jager)" },
@@ -214,16 +236,17 @@
     { "item": "Madon-paddenstoelen", "bij": "party", "bron": "Paddenstoelengrot, Mossy Temple" },
     { "item": "Ethereum-planten en aconite", "bij": "party", "bron": "Ondergrondse tuin, Mossy Temple" },
     { "item": "Sunril-bessen (werken als goodberries; een deel ging op na het gevecht met de maenads)", "bij": "party", "bron": "Ondergrondse tuin, Mossy Temple" },
-    { "item": "Horn of Balmytria", "bij": "party", "bron": "Feestzaal, Mossy Temple (voor Queen Vallus in Mytros)" },
+    { "item": "Horn of Balmytria", "bij": "Dragini", "bron": "Feestzaal, Mossy Temple (voor Queen Vallus in Mytros)" },
     { "item": "Shortbow of Cupidity", "bij": "Kyrenos", "bron": "Demetria" },
     { "item": "Demetria's ring", "bij": "Apollodorus", "bron": "Demetria" },
-    { "item": "Burnished Dragonlord coin (Xander / de Ultros)", "bij": "party", "bron": "Aesop — tol voor Damon" },
+    { "item": "Burnished Dragonlord coin (Xander / de Ultros)", "bij": "Orelle", "bron": "Aesop — tol voor Damon" },
     { "item": "Sieraden: 2 beschadigde kettingen (~50 gp per stuk), 2 intacte ringen, 2 beschadigde ringen (halve waarde)", "bij": "party", "bron": "Kist in Demetria's kamer (één ketting ging naar de smid voor Orelles harnas)" },
     { "item": "Studded leather armor", "bij": "Orelle", "bron": "Laten maken in Estoria" },
     { "item": "Nieuwe quarterstaff", "bij": "Dragini", "bron": "Gekocht in Estoria" },
     { "item": "Javelin of Lightning", "bij": "Kyrenos", "bron": "Familie-erfstuk van Thericles, gegeven door Corinna" },
     { "item": "Verborgen polsmessen", "bij": "iedereen", "bron": "Volkan's Hall" },
     { "item": "Pythor's Hammer", "bij": "Sirius (voorlopig)", "bron": "Geschenk van King Pythor na de Rock of Estor" },
-    { "item": "Scroll of Revivify", "bij": "de groep", "bron": "Volkan, voor onderweg" }
+    { "item": "Scroll of Revivify", "bij": "Sirius", "bron": "Volkan, voor onderweg" },
+    { "item": "Ivoren hoorn", "bij": "party", "bron": "Hukar — blazen aan de oever van de Arkelon" }
   ]
 }
